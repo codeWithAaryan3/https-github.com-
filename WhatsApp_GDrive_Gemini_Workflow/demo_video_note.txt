@@ -1,0 +1,9 @@
+[Placeholder] Demo video should show WhatsApp commands triggering n8n Drive actions.
+
+Example flow:
+1. User sends "SUMMARY /ProjectX/report.pdf" on WhatsApp.
+2. Twilio forwards to n8n webhook.
+3. n8n calls Gemini, processes summary.
+4. Response sent back to WhatsApp.
+
+You can screen-record this interaction and upload as the final demo.

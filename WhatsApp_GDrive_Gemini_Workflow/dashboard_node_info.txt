@@ -1,0 +1,9 @@
+[Node Idea] Create a "UI Dashboard" with the following:
+- Node: "Append to Google Sheet" → Store: user, command, date/time, status
+- Optional: "HTTP Node" for web dashboard with basic auth
+
+Example log fields:
+- UserPhone: +91XXXXXX
+- Command: LIST /FolderX
+- Status: SUCCESS/ERROR
+- Timestamp: 2025-08-01 13:30

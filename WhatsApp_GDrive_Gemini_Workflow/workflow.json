@@ -1,0 +1,55 @@
+{
+  "name": "WhatsApp-Driven Google Drive Assistant",
+  "nodes": [
+    {
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-command",
+        "responseMode": "onReceived"
+      },
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "name": "Parse Command",
+      "type": "n8n-nodes-base.function",
+      "parameters": {
+        "functionCode": "// Extract command like LIST, DELETE, etc.
+return [{ json: { command: items[0].json.body.trim() } }];"
+      },
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "name": "Call Gemini API",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent",
+        "method": "POST",
+        "authentication": "headerAuth",
+        "responseFormat": "json",
+        "jsonParameters": true,
+        "options": {},
+        "bodyParametersJson": "{ "contents": [{"parts": [{"text": "Summarize this: {{$json[\"fileContent\"]}}"}]}] }"
+      },
+      "typeVersion": 1,
+      "position": [700, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gemini-api",
+          "name": "Gemini API Key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [[{"node": "Parse Command", "type": "main", "index": 0}]]
+    },
+    "Parse Command": {
+      "main": [[{"node": "Call Gemini API", "type": "main", "index": 0}]]
+    }
+  }
+}
